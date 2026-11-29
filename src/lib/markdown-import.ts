@@ -13,8 +13,9 @@ export interface ParsedMarkdownArticle {
 }
 
 const FRONTMATTER_REGEX = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
-const BILINGUAL_EN_MARKER = /^<!--\s*lang\s*:\s*en\s*-->$/im;
-const BILINGUAL_ID_MARKER = /^<!--\s*lang\s*:\s*id\s*-->$/im;
+const BILINGUAL_EN_MARKER = /^(?:<!--\s*lang\s*:\s*en\s*-->|===\s*LANG\s*:\s*EN\s*===|---\s*lang\s*:\s*en\s*---)$/im;
+const BILINGUAL_ID_MARKER = /^(?:<!--\s*lang\s*:\s*id\s*-->|===\s*LANG\s*:\s*ID\s*===|---\s*lang\s*:\s*id\s*---)$/im;
+const INLINE_META_KEYS_REGEX = /(?:^|\s)(titleId|excerptId|titleEn|excerptEn|title|excerpt|tags|slug|category|readTimeMinutes)\s*:\s*/g;
 
 function unquote(val: string): string {
   const trimmed = val.trim();
@@ -27,35 +28,101 @@ function unquote(val: string): string {
   return trimmed;
 }
 
+function cleanMetaValue(rawVal: string): string {
+  const trimmed = rawVal.trim();
+  if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
+    return trimmed
+      .slice(1, -1)
+      .split(',')
+      .map((s) => unquote(s))
+      .filter(Boolean)
+      .join(', ');
+  }
+  return unquote(trimmed);
+}
+
+function parseKeyValuesFromText(text: string): Record<string, string> {
+  const meta: Record<string, string> = {};
+  const matches = Array.from(text.matchAll(INLINE_META_KEYS_REGEX));
+
+  for (let i = 0; i < matches.length; i++) {
+    const current = matches[i];
+    const key = current[1];
+    const valStart = (current.index ?? 0) + current[0].length;
+    const valEnd = i + 1 < matches.length ? (matches[i + 1].index ?? text.length) : text.length;
+    const rawVal = text.slice(valStart, valEnd).trim();
+    if (key && rawVal) {
+      meta[key] = cleanMetaValue(rawVal);
+    }
+  }
+  return meta;
+}
+
 function parseFrontmatter(raw: string): {
   meta: Record<string, string>;
   body: string;
 } {
-  const match = raw.match(FRONTMATTER_REGEX);
-  if (!match) {
-    return { meta: {}, body: raw };
+  // Strip outer ```markdown ... ``` fence if user copied the code block wrapper too
+  let source = raw.trim();
+  const outerFenceMatch = source.match(/^`{3,4}(?:markdown|md)?\r?\n([\s\S]*?)\r?\n`{3,4}$/i);
+  if (outerFenceMatch) {
+    source = outerFenceMatch[1].trim();
   }
 
-  const meta: Record<string, string> = {};
-  const lines = match[1].split(/\r?\n/);
+  const match = source.match(FRONTMATTER_REGEX);
+  if (match) {
+    const meta: Record<string, string> = {};
+    const lines = match[1].split(/\r?\n/);
 
-  for (const line of lines) {
-    const colonIdx = line.indexOf(':');
-    if (colonIdx <= 0) continue;
-    const key = line.slice(0, colonIdx).trim();
-    const rawVal = line.slice(colonIdx + 1).trim();
-    if (!key) continue;
-    // Handle inline array syntax like [TypeScript, Architecture]
-    const cleaned = rawVal.startsWith('[') && rawVal.endsWith(']')
-      ? rawVal.slice(1, -1).split(',').map((s) => unquote(s)).filter(Boolean).join(', ')
-      : unquote(rawVal);
-    meta[key] = cleaned;
+    for (const line of lines) {
+      const colonIdx = line.indexOf(':');
+      if (colonIdx <= 0) continue;
+      const key = line.slice(0, colonIdx).trim();
+      const rawVal = line.slice(colonIdx + 1).trim();
+      if (!key) continue;
+      meta[key] = cleanMetaValue(rawVal);
+    }
+
+    return {
+      meta,
+      body: source.slice(match[0].length),
+    };
   }
 
-  return {
-    meta,
-    body: raw.slice(match[0].length),
-  };
+  // Fallback: detect unfenced or single-line collapsed frontmatter (e.g. copied from rendered chat)
+  const lines = source.split(/\r?\n/);
+  const firstNonEmptyIdx = lines.findIndex((l) => l.trim().length > 0);
+  if (firstNonEmptyIdx !== -1) {
+    const firstLine = lines[firstNonEmptyIdx].trim();
+    if (/^(titleId|title|excerptId|excerpt|tags)\s*:/i.test(firstLine)) {
+      // Collect consecutive metadata lines until a blank line or non-metadata line
+      let endIdx = firstNonEmptyIdx;
+      const metaBlockLines: string[] = [];
+      for (let i = firstNonEmptyIdx; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) {
+          endIdx = i;
+          break;
+        }
+        if (i === firstNonEmptyIdx || /^(titleId|excerptId|titleEn|excerptEn|title|excerpt|tags|slug|category|readTimeMinutes)\s*:/i.test(line)) {
+          metaBlockLines.push(line);
+          endIdx = i + 1;
+        } else {
+          break;
+        }
+      }
+
+      const meta = parseKeyValuesFromText(metaBlockLines.join('\n'));
+      if (Object.keys(meta).length > 0) {
+        return {
+          meta,
+          body: lines.slice(endIdx).join('\n').trim(),
+        };
+      }
+    }
+  }
+
+  return { meta: {}, body: source };
 }
 
 function extractTitleAndCleanBody(
@@ -281,27 +348,57 @@ interface Example {
 \`\`\`
 `;
 
-export const ARTICLE_WRITING_PROMPT = `Buatkan artikel teknik/engineering profesional (bilingual ID & EN) untuk blog agency software engineering SejatiDimedia dengan topik: [ISI TOPIK DI SINI].
+export const ARTICLE_WRITING_PROMPT = `Buatkan artikel engineering profesional (bilingual ID & EN) untuk blog SejatiDimedia dengan topik: [ISI TOPIK DI SINI].
 
-WAJIB ikuti format output Markdown berikut agar bisa langsung di-paste ke editor:
+ATURAN FORMAT OUTPUT (WAJIB DIPATUHI 100%):
+1. Bungkus SELURUH jawaban Anda dalam SATU blok kode 4-backtick (\`\`\`\`markdown ... \`\`\`\`) agar simbol ---, ##, tabel, dan blok kode \`\`\`ts di dalamnya tidak rusak saat di-copy.
+2. JANGAN ubah nama key frontmatter (titleId, excerptId, titleEn, excerptEn, tags) dan JANGAN ubah baris pemisah === LANG: EN ===.
+3. JANGAN tambahkan teks pengantar atau penutup di luar blok \`\`\`\`markdown.
 
-1. Mulai TEPAT di baris pertama dengan frontmatter:
+IKUTI PERSIS KERANGKA TEMPLATE INI:
+
+\`\`\`\`markdown
 ---
-titleId: [Judul menarik & teknis dalam Bahasa Indonesia]
-excerptId: [Ringkasan 1-2 kalimat yang padat nilai bisnis & teknis]
+titleId: [Judul teknis Bahasa Indonesia yang kuat]
+excerptId: [Ringkasan 1-2 kalimat Bahasa Indonesia yang padat nilai bisnis & teknis]
 titleEn: [Compelling technical English title]
 excerptEn: [Concise 1-2 sentence English summary]
-tags: [3-5 tag relevan dipisah koma, misal: TypeScript, Architecture, Security]
+tags: [3-5 tag dipisah koma, contoh: Architecture, TypeScript, Security]
 ---
 
-2. Struktur Artikel Profesional:
-- Buka dengan konteks masalah nyata di production (hindari basa-basi generik).
-- Gunakan heading ## (H2) dan ### (H3) agar otomatis masuk ke Daftar Isi.
-- Sertakan contoh kode nyata (\`\`\`ts, \`\`\`sql, dll.) dan \`inline code\` untuk istilah/simbol teknis.
-- Sertakan minimal 1 bagian perbandingan menggunakan #### ❌ Anti-Pattern dan #### ✅ Best Practice, serta 1 tabel ringkasan/trade-off.
-- WAJIB sertakan minimal 2-3 tautan eksternal/referensi terpercaya (external backlink/outbound link) secara natural di dalam paragraf menuju artikel, dokumentasi resmi, standar/RFC, atau publikasi teknis kredibel di luar website (misal dokumentasi resmi framework, OWASP, MDN, blog engineering terkemuka) dalam format \`[teks jangkar relevan](https://...)\` — pastikan URL nyata dan bukan link karangan.
-- Tutup dengan kesimpulan praktis & langkah implementasi.
+## 1. [Subjudul Pembuka — Konteks Masalah Nyata di Production]
 
-3. Setelah konten Bahasa Indonesia selesai, tambahkan baris pemisah persis:
-<!-- lang:en -->
-lalu tulis versi Bahasa Inggris lengkap dengan struktur, kode, dan backlink yang setara.`;
+[Buka langsung dengan skenario masalah nyata di production, hindari basa-basi. Gunakan \`inline code\` untuk istilah teknis dan sisipkan minimal 2-3 tautan eksternal terpercaya di luar website (dokumentasi resmi, OWASP, MDN, RFC, atau blog engineering kredibel) dalam format [teks jangkar](https://...).]
+
+## 2. [Subjudul Analisis Teknis & Trade-off]
+
+### [Sub-bagian jika perlu]
+
+| Aspek | Pendekatan A | Pendekatan B |
+| :--- | :--- | :--- |
+| ... | ... | ... |
+
+## 3. Implementasi Kode Nyata
+
+#### ❌ Anti-Pattern: [Nama Kesalahan Umum]
+
+\`\`\`ts
+// Contoh kode yang bermasalah di production
+\`\`\`
+
+#### ✅ Best Practice: [Nama Solusi Terstruktur]
+
+\`\`\`ts
+// Contoh kode yang aman & siap production
+\`\`\`
+
+## 4. Kesimpulan & Langkah Implementasi
+
+[Ringkasan praktis dan checklist langkah penerapan.]
+
+=== LANG: EN ===
+
+## 1. [Opening Heading — Real Production Context]
+
+[Write the full English version with matching technical depth, \`inline code\`, external reference links [anchor text](https://...), comparison table, #### ❌ Anti-Pattern / #### ✅ Best Practice code blocks, and practical action steps.]
+\`\`\`\``;

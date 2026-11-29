@@ -1446,8 +1446,9 @@ export function InsightEditorView({ mode, initialData, insightId }: InsightEdito
               </li>
               <li>
                 <strong>1x Paste untuk 2 Bahasa</strong>: tambahkan{' '}
-                <code className="px-1 py-0.5 rounded bg-white border border-slate-200 text-slate-800 font-mono text-[11px]">&lt;!-- lang:en --&gt;</code>{' '}
-                pada satu baris tersendiri untuk memisahkan konten Indonesia (atas) dan English (bawah). Tanpa penanda ini, teks akan masuk ke tab bahasa yang sedang aktif.
+                <code className="px-1 py-0.5 rounded bg-white border border-slate-200 text-slate-800 font-mono text-[11px]">=== LANG: EN ===</code>{' '}
+                (atau <code className="px-1 py-0.5 rounded bg-white border border-slate-200 text-slate-800 font-mono text-[11px]">&lt;!-- lang:en --&gt;</code>)
+                pada satu baris tersendiri untuk memisahkan konten Indonesia (atas) dan English (bawah).
               </li>
               <li>
                 <strong>Tanpa Frontmatter</strong>: baris pertama{' '}
