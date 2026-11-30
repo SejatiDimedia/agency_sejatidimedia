@@ -912,369 +912,369 @@ export default function AgencyLanding({
             <BlueMeshFrame className="w-full rounded-[2rem] p-4 sm:p-7 md:p-9 border border-[#2C5098]/30 shadow-xl shadow-[#2C5098]/20">
               {/* Clean macOS Client Portal Window */}
               <div className="w-full rounded-2xl sm:rounded-3xl bg-white border border-black/[0.05] shadow-[0_18px_45px_-12px_rgba(15,23,42,0.15)] overflow-hidden relative group transition-all duration-300">
-              {/* Laser Moving Shimmer Accent */}
-              <div
-                className="animate-laser-shimmer absolute top-0 left-0 h-[2px] w-48 bg-gradient-to-r from-transparent via-[#2C5098] to-transparent z-30 pointer-events-none"
-              />
+                {/* Laser Moving Shimmer Accent */}
+                <div
+                  className="animate-laser-shimmer absolute top-0 left-0 h-[2px] w-48 bg-gradient-to-r from-transparent via-[#2C5098] to-transparent z-30 pointer-events-none"
+                />
 
-              {/* macOS Browser Header Bar */}
-              <div className="px-4 sm:px-6 py-3 bg-slate-50/90 border-b border-slate-200/80 flex items-center justify-between gap-3 sm:gap-4">
-                {/* Traffic lights */}
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-400 inline-block shadow-2xs" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block shadow-2xs" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block shadow-2xs" />
-                </div>
-
-                {/* Full-width URL address bar */}
-                <Link
-                  href="/portal/demo"
-                  className="flex-1 flex items-center justify-between gap-2 bg-white hover:bg-slate-100/80 px-3 sm:px-3.5 py-1.5 rounded-xl border border-slate-200 hover:border-[#2C5098]/40 text-slate-700 text-[10px] sm:text-xs font-mono shadow-2xs min-w-0 transition-all cursor-pointer group/bar"
-                  title="Klik untuk mencoba Demo Portal langsung"
-                >
-                  <div className="flex items-center gap-2 truncate">
-                    <Icon icon="ph:lock-key-duotone" className="w-3.5 h-3.5 text-[#2C5098] shrink-0" />
-                    <span className="truncate text-slate-700 font-medium">sejatidimedia.web.id/portal/demo</span>
+                {/* macOS Browser Header Bar */}
+                <div className="px-4 sm:px-6 py-3 bg-slate-50/90 border-b border-slate-200/80 flex items-center justify-between gap-3 sm:gap-4">
+                  {/* Traffic lights */}
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400 inline-block shadow-2xs" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block shadow-2xs" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block shadow-2xs" />
                   </div>
-                  <span className="px-2 py-0.5 rounded-md bg-[#2C5098]/10 text-[#2C5098] font-bold text-[9px] sm:text-[10px] uppercase tracking-wider shrink-0 group-hover/bar:bg-[#2C5098] group-hover/bar:text-white transition-all flex items-center gap-1">
-                    <span>Buka Demo</span>
-                    <Icon icon="ph:arrow-right-bold" className="w-2.5 h-2.5" />
-                  </span>
-                </Link>
 
-                {/* Monitoring status badge */}
-                <div className="flex items-center shrink-0">
-                  <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 text-[10px] font-bold font-mono shadow-2xs">
-                    <Icon icon="ph:activity-bold" className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    {language === 'en' ? 'Active Monitoring' : 'Monitoring Aktif'}
-                  </span>
+                  {/* Full-width URL address bar */}
+                  <Link
+                    href="/portal/demo"
+                    className="flex-1 flex items-center justify-between gap-2 bg-white hover:bg-slate-100/80 px-3 sm:px-3.5 py-1.5 rounded-xl border border-slate-200 hover:border-[#2C5098]/40 text-slate-700 text-[10px] sm:text-xs font-mono shadow-2xs min-w-0 transition-all cursor-pointer group/bar"
+                    title="Klik untuk mencoba Demo Portal langsung"
+                  >
+                    <div className="flex items-center gap-2 truncate">
+                      <Icon icon="ph:lock-key-duotone" className="w-3.5 h-3.5 text-[#2C5098] shrink-0" />
+                      <span className="truncate text-slate-700 font-medium">sejatidimedia.web.id/portal/demo</span>
+                    </div>
+                    <span className="px-2 py-0.5 rounded-md bg-[#2C5098]/10 text-[#2C5098] font-bold text-[9px] sm:text-[10px] uppercase tracking-wider shrink-0 group-hover/bar:bg-[#2C5098] group-hover/bar:text-white transition-all flex items-center gap-1">
+                      <span>Buka Demo</span>
+                      <Icon icon="ph:arrow-right-bold" className="w-2.5 h-2.5" />
+                    </span>
+                  </Link>
+
+                  {/* Monitoring status badge */}
+                  <div className="flex items-center shrink-0">
+                    <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 text-[10px] font-bold font-mono shadow-2xs">
+                      <Icon icon="ph:activity-bold" className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      {language === 'en' ? 'Active Monitoring' : 'Monitoring Aktif'}
+                    </span>
+                  </div>
                 </div>
-              </div>
 
-              {/* Dynamic Viewport based on portalActiveTab (English Illustration Content) */}
-              <div className="p-5 sm:p-7 md:p-8 min-h-[380px] flex flex-col justify-between">
-                {/* TAB 0: Milestone & Sprint Board */}
-                {portalActiveTab === 0 && (
-                  <motion.div
-                    key="tab-0"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="space-y-6 text-left"
-                  >
-                    {/* Progress Summary Header */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-[#2C5098]/10 text-[#2C5098] border border-[#2C5098]/20 flex items-center justify-center shrink-0 shadow-2xs">
-                          <Icon icon="ph:kanban-duotone" className="w-5 h-5" />
+                {/* Dynamic Viewport based on portalActiveTab (English Illustration Content) */}
+                <div className="p-5 sm:p-7 md:p-8 min-h-[380px] flex flex-col justify-between">
+                  {/* TAB 0: Milestone & Sprint Board */}
+                  {portalActiveTab === 0 && (
+                    <motion.div
+                      key="tab-0"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="space-y-6 text-left"
+                    >
+                      {/* Progress Summary Header */}
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-xl bg-[#2C5098]/10 text-[#2C5098] border border-[#2C5098]/20 flex items-center justify-center shrink-0 shadow-2xs">
+                            <Icon icon="ph:kanban-duotone" className="w-5 h-5" />
+                          </div>
+                          <div>
+                            <p className="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+                              Active Sprint 2: Core Architecture & API Integration
+                            </p>
+                            <p className="text-xs text-slate-500 font-medium mt-0.5">
+                              Client: Dimas Daniswara • Target Release: August 24, 2026
+                            </p>
+                          </div>
                         </div>
-                        <div>
-                          <p className="text-sm sm:text-base font-bold text-slate-900 leading-tight">
-                            Active Sprint 2: Core Architecture & API Integration
-                          </p>
-                          <p className="text-xs text-slate-500 font-medium mt-0.5">
-                            Client: Dimas Daniswara • Target Release: August 24, 2026
-                          </p>
+                        <div className="flex items-center gap-2 self-start sm:self-auto">
+                          <span className="px-3.5 py-1 rounded-xl text-xs font-mono font-black tracking-wide bg-gradient-to-r from-[#2C5098] to-[#23385B] text-white shadow-sm shadow-[#2C5098]/25 border border-white/20 flex items-center gap-1.5">
+                            88% Completed
+                          </span>
                         </div>
                       </div>
-                      <div className="flex items-center gap-2 self-start sm:self-auto">
-                        <span className="px-3.5 py-1 rounded-xl text-xs font-mono font-black tracking-wide bg-gradient-to-r from-[#2C5098] to-[#23385B] text-white shadow-sm shadow-[#2C5098]/25 border border-white/20 flex items-center gap-1.5">
-                          88% Completed
+
+                      {/* Progress Bar */}
+                      <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden p-0.5 border border-slate-200">
+                        <motion.div
+                          className="h-full bg-gradient-to-r from-[#2C5098] via-[#284478] to-[#23385B] rounded-full"
+                          initial={{ width: '0%' }}
+                          animate={{ width: '88%' }}
+                          transition={{ duration: 0.6, ease: "easeOut" }}
+                        />
+                      </div>
+
+                      {/* 3 Live Kanban Columns */}
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+                        {/* Column 1: Completed */}
+                        <div className="space-y-2 bg-slate-50/80 p-3 rounded-2xl border border-slate-200">
+                          <div className="flex items-center justify-between text-[10px] font-mono font-bold text-slate-500 uppercase px-1">
+                            <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 flex items-center gap-1 font-mono font-bold">
+                              COMPLETED (3)
+                            </span>
+                            <Icon icon="ph:check-circle-duotone" className="w-3.5 h-3.5 text-emerald-600" />
+                          </div>
+                          <div className="space-y-1.5 text-xs">
+                            <div className="p-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs text-slate-800 font-medium flex items-center gap-2">
+                              <span className="w-4 h-4 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-600 shrink-0">
+                                <Icon icon="ph:check-bold" className="w-2.5 h-2.5" />
+                              </span>
+                              <span>Database ERD & PostgreSQL Schema</span>
+                            </div>
+                            <div className="p-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs text-slate-800 font-medium flex items-center gap-2">
+                              <span className="w-4 h-4 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-600 shrink-0">
+                                <Icon icon="ph:check-bold" className="w-2.5 h-2.5" />
+                              </span>
+                              <span>Next.js 15 App Layout Setup</span>
+                            </div>
+                            <div className="p-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs text-slate-800 font-medium flex items-center gap-2">
+                              <span className="w-4 h-4 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-600 shrink-0">
+                                <Icon icon="ph:check-bold" className="w-2.5 h-2.5" />
+                              </span>
+                              <span>Figma UI/UX Design Sign-off</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Column 2: In Progress */}
+                        <div className="space-y-2 bg-[#2C5098]/5 p-3 rounded-2xl border border-[#2C5098]/20">
+                          <div className="flex items-center justify-between text-[10px] font-mono font-bold text-[#2C5098] uppercase px-1">
+                            <span className="px-2 py-0.5 rounded-md bg-[#2C5098]/10 border border-[#2C5098]/20 text-[#2C5098] flex items-center gap-1 font-mono font-bold">
+                              IN PROGRESS (2)
+                            </span>
+                            <Icon icon="ph:arrows-clockwise-duotone" className="w-3.5 h-3.5 text-[#2C5098]" />
+                          </div>
+                          <div className="space-y-1.5 text-xs">
+                            <div className="p-2.5 rounded-xl bg-white border border-[#2C5098]/20 shadow-2xs text-[#23385B] font-semibold flex items-center gap-2">
+                              <span className="w-4 h-4 rounded-full bg-blue-100 border border-blue-300 flex items-center justify-center text-[#2C5098] shrink-0">
+                                <Icon icon="ph:arrows-clockwise-bold" className="w-2.5 h-2.5" />
+                              </span>
+                              <span>Payment Gateway & Webhook Setup</span>
+                            </div>
+                            <div className="p-2.5 rounded-xl bg-white border border-[#2C5098]/20 shadow-2xs text-[#23385B] font-semibold flex items-center gap-2">
+                              <span className="w-4 h-4 rounded-full bg-blue-100 border border-blue-300 flex items-center justify-center text-[#2C5098] shrink-0">
+                                <Icon icon="ph:arrows-clockwise-bold" className="w-2.5 h-2.5" />
+                              </span>
+                              <span>REST API & Multi-Tenant Endpoints</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Column 3: Up Next */}
+                        <div className="space-y-2 bg-slate-50/80 p-3 rounded-2xl border border-slate-200">
+                          <div className="flex items-center justify-between text-[10px] font-mono font-bold text-slate-500 uppercase px-1">
+                            <span className="px-2 py-0.5 rounded-md bg-slate-500/10 border border-slate-300 text-slate-700 flex items-center gap-1 font-mono font-bold">
+                              UP NEXT (2)
+                            </span>
+                            <Icon icon="ph:clock-duotone" className="w-3.5 h-3.5 text-slate-400" />
+                          </div>
+                          <div className="space-y-1.5 text-xs">
+                            <div className="p-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs text-slate-600 font-medium flex items-center gap-2">
+                              <span className="w-4 h-4 rounded-full bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-400 shrink-0">
+                                <Icon icon="ph:circle-dashed" className="w-2.5 h-2.5" />
+                              </span>
+                              <span>QA Stress & Security Test</span>
+                            </div>
+                            <div className="p-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs text-slate-600 font-medium flex items-center gap-2">
+                              <span className="w-4 h-4 rounded-full bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-400 shrink-0">
+                                <Icon icon="ph:circle-dashed" className="w-2.5 h-2.5" />
+                              </span>
+                              <span>Production Cutover & SSL</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Live Commit Status Footer */}
+                      <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-500 font-mono">
+                        <span className="flex items-center gap-1.5">
+                          <Icon icon="ph:git-commit-bold" className="w-3.5 h-3.5 text-[#2C5098]" />
+                          Latest: <strong className="text-slate-800">feat(auth): integrate multi-tenant JWT session</strong>
                         </span>
+                        <span className="text-slate-400">12 mins ago</span>
                       </div>
-                    </div>
+                    </motion.div>
+                  )}
 
-                    {/* Progress Bar */}
-                    <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden p-0.5 border border-slate-200">
-                      <motion.div
-                        className="h-full bg-gradient-to-r from-[#2C5098] via-[#284478] to-[#23385B] rounded-full"
-                        initial={{ width: '0%' }}
-                        animate={{ width: '88%' }}
-                        transition={{ duration: 0.6, ease: "easeOut" }}
-                      />
-                    </div>
-
-                    {/* 3 Live Kanban Columns */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
-                      {/* Column 1: Completed */}
-                      <div className="space-y-2 bg-slate-50/80 p-3 rounded-2xl border border-slate-200">
-                        <div className="flex items-center justify-between text-[10px] font-mono font-bold text-slate-500 uppercase px-1">
-                          <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 flex items-center gap-1 font-mono font-bold">
-                            COMPLETED (3)
-                          </span>
-                          <Icon icon="ph:check-circle-duotone" className="w-3.5 h-3.5 text-emerald-600" />
+                  {/* TAB 1: Billing & Invoices */}
+                  {portalActiveTab === 1 && (
+                    <motion.div
+                      key="tab-1"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="space-y-6 text-left"
+                    >
+                      {/* Financial Summary Cards */}
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                          <p className="text-[10px] font-mono font-bold text-slate-400 uppercase">TOTAL CONTRACT</p>
+                          <p className="text-lg sm:text-xl font-sans font-extrabold text-slate-900 mt-1">Rp 37,200,000</p>
+                          <p className="text-[11px] text-slate-500 mt-0.5">Fixed Price • No Hidden Fees</p>
                         </div>
-                        <div className="space-y-1.5 text-xs">
-                          <div className="p-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs text-slate-800 font-medium flex items-center gap-2">
-                            <span className="w-4 h-4 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-600 shrink-0">
-                              <Icon icon="ph:check-bold" className="w-2.5 h-2.5" />
-                            </span>
-                            <span>Database ERD & PostgreSQL Schema</span>
-                          </div>
-                          <div className="p-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs text-slate-800 font-medium flex items-center gap-2">
-                            <span className="w-4 h-4 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-600 shrink-0">
-                              <Icon icon="ph:check-bold" className="w-2.5 h-2.5" />
-                            </span>
-                            <span>Next.js 15 App Layout Setup</span>
-                          </div>
-                          <div className="p-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs text-slate-800 font-medium flex items-center gap-2">
-                            <span className="w-4 h-4 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-600 shrink-0">
-                              <Icon icon="ph:check-bold" className="w-2.5 h-2.5" />
-                            </span>
-                            <span>Figma UI/UX Design Sign-off</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Column 2: In Progress */}
-                      <div className="space-y-2 bg-[#2C5098]/5 p-3 rounded-2xl border border-[#2C5098]/20">
-                        <div className="flex items-center justify-between text-[10px] font-mono font-bold text-[#2C5098] uppercase px-1">
-                          <span className="px-2 py-0.5 rounded-md bg-[#2C5098]/10 border border-[#2C5098]/20 text-[#2C5098] flex items-center gap-1 font-mono font-bold">
-                            IN PROGRESS (2)
-                          </span>
-                          <Icon icon="ph:arrows-clockwise-duotone" className="w-3.5 h-3.5 text-[#2C5098]" />
-                        </div>
-                        <div className="space-y-1.5 text-xs">
-                          <div className="p-2.5 rounded-xl bg-white border border-[#2C5098]/20 shadow-2xs text-[#23385B] font-semibold flex items-center gap-2">
-                            <span className="w-4 h-4 rounded-full bg-blue-100 border border-blue-300 flex items-center justify-center text-[#2C5098] shrink-0">
-                              <Icon icon="ph:arrows-clockwise-bold" className="w-2.5 h-2.5" />
-                            </span>
-                            <span>Payment Gateway & Webhook Setup</span>
-                          </div>
-                          <div className="p-2.5 rounded-xl bg-white border border-[#2C5098]/20 shadow-2xs text-[#23385B] font-semibold flex items-center gap-2">
-                            <span className="w-4 h-4 rounded-full bg-blue-100 border border-blue-300 flex items-center justify-center text-[#2C5098] shrink-0">
-                              <Icon icon="ph:arrows-clockwise-bold" className="w-2.5 h-2.5" />
-                            </span>
-                            <span>REST API & Multi-Tenant Endpoints</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Column 3: Up Next */}
-                      <div className="space-y-2 bg-slate-50/80 p-3 rounded-2xl border border-slate-200">
-                        <div className="flex items-center justify-between text-[10px] font-mono font-bold text-slate-500 uppercase px-1">
-                          <span className="px-2 py-0.5 rounded-md bg-slate-500/10 border border-slate-300 text-slate-700 flex items-center gap-1 font-mono font-bold">
-                            UP NEXT (2)
-                          </span>
-                          <Icon icon="ph:clock-duotone" className="w-3.5 h-3.5 text-slate-400" />
-                        </div>
-                        <div className="space-y-1.5 text-xs">
-                          <div className="p-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs text-slate-600 font-medium flex items-center gap-2">
-                            <span className="w-4 h-4 rounded-full bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-400 shrink-0">
-                              <Icon icon="ph:circle-dashed" className="w-2.5 h-2.5" />
-                            </span>
-                            <span>QA Stress & Security Test</span>
-                          </div>
-                          <div className="p-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs text-slate-600 font-medium flex items-center gap-2">
-                            <span className="w-4 h-4 rounded-full bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-400 shrink-0">
-                              <Icon icon="ph:circle-dashed" className="w-2.5 h-2.5" />
-                            </span>
-                            <span>Production Cutover & SSL</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Live Commit Status Footer */}
-                    <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-500 font-mono">
-                      <span className="flex items-center gap-1.5">
-                        <Icon icon="ph:git-commit-bold" className="w-3.5 h-3.5 text-[#2C5098]" />
-                        Latest: <strong className="text-slate-800">feat(auth): integrate multi-tenant JWT session</strong>
-                      </span>
-                      <span className="text-slate-400">12 mins ago</span>
-                    </div>
-                  </motion.div>
-                )}
-
-                {/* TAB 1: Billing & Invoices */}
-                {portalActiveTab === 1 && (
-                  <motion.div
-                    key="tab-1"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="space-y-6 text-left"
-                  >
-                    {/* Financial Summary Cards */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                        <p className="text-[10px] font-mono font-bold text-slate-400 uppercase">TOTAL CONTRACT</p>
-                        <p className="text-lg sm:text-xl font-sans font-extrabold text-slate-900 mt-1">Rp 37,200,000</p>
-                        <p className="text-[11px] text-slate-500 mt-0.5">Fixed Price • No Hidden Fees</p>
-                      </div>
-                      <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 relative overflow-hidden">
-                        <p className="text-[10px] font-mono font-bold text-emerald-700 uppercase">AMOUNT PAID</p>
-                        <p className="text-lg sm:text-xl font-sans font-extrabold text-emerald-800 mt-1">Rp 37,200,000</p>
-                        <p className="text-[11px] text-emerald-700 font-bold mt-0.5 flex items-center gap-1">
-                          <Icon icon="ph:check-circle-fill" className="w-3.5 h-3.5" />
-                          100% Settled & Verified
-                        </p>
-                      </div>
-                      <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                        <p className="text-[10px] font-mono font-bold text-slate-400 uppercase">BALANCE DUE</p>
-                        <p className="text-lg sm:text-xl font-sans font-extrabold text-slate-900 mt-1">Rp 0</p>
-                        <p className="text-[11px] text-slate-500 mt-0.5">All Milestones Settled</p>
-                      </div>
-                    </div>
-
-                    {/* Invoices Breakdown Table */}
-                    <div className="space-y-2.5">
-                      <div className="text-[10px] font-mono font-bold text-slate-400 uppercase px-1">
-                        OFFICIAL INVOICES & DIGITAL RECEIPTS
-                      </div>
-                      <div className="space-y-2">
-                        <div className="p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-[#2C5098]/40 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-2xs">
-                          <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center shrink-0">
-                              <Icon icon="ph:receipt-duotone" className="w-4 h-4" />
-                            </div>
-                            <div>
-                              <div className="flex items-center gap-2">
-                                <span className="font-mono text-xs font-bold text-slate-900">INV-202607-001</span>
-                                <span className="px-2.5 py-0.5 rounded-lg text-[10px] font-mono font-black tracking-wide bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 flex items-center gap-1 shadow-2xs">
-                                  <Icon icon="ph:check-bold" className="w-2.5 h-2.5" />
-                                  PAID
-                                </span>
-                              </div>
-                              <p className="text-xs text-slate-500">Milestone 1: Down Payment (50%) • Rp 18,600,000</p>
-                            </div>
-                          </div>
-                          <button className="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-[#2C5098]/10 text-[#2C5098] border border-slate-200 hover:border-[#2C5098]/30 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer self-end sm:self-auto">
-                            <Icon icon="ph:download-simple-bold" className="w-3.5 h-3.5" />
-                            Download PDF
-                          </button>
-                        </div>
-
-                        <div className="p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-[#2C5098]/40 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-2xs">
-                          <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center shrink-0">
-                              <Icon icon="ph:receipt-duotone" className="w-4 h-4" />
-                            </div>
-                            <div>
-                              <div className="flex items-center gap-2">
-                                <span className="font-mono text-xs font-bold text-slate-900">INV-202608-002</span>
-                                <span className="px-2.5 py-0.5 rounded-lg text-[10px] font-mono font-black tracking-wide bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 flex items-center gap-1 shadow-2xs">
-                                  <Icon icon="ph:check-bold" className="w-2.5 h-2.5" />
-                                  PAID
-                                </span>
-                              </div>
-                              <p className="text-xs text-slate-500">Milestone 2: Final Handover (50%) • Rp 18,600,000</p>
-                            </div>
-                          </div>
-                          <button className="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-[#2C5098]/10 text-[#2C5098] border border-slate-200 hover:border-[#2C5098]/30 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer self-end sm:self-auto">
-                            <Icon icon="ph:download-simple-bold" className="w-3.5 h-3.5" />
-                            Download PDF
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Guarantee & Verification Seal */}
-                    <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-500 font-sans">
-                      <span className="flex items-center gap-1.5 text-emerald-700 font-medium">
-                        <Icon icon="ph:shield-check-fill" className="w-4 h-4 text-emerald-600" />
-                        Protected by 30-Day Bug-Free Guarantee & Digital Encryption
-                      </span>
-                      <span className="font-mono text-slate-400">Escrow / Direct Transfer Verified</span>
-                    </div>
-                  </motion.div>
-                )}
-
-                {/* TAB 2: Real-Time Dispatch & Alerts (Email & In-Portal Feed) */}
-                {portalActiveTab === 2 && (
-                  <motion.div
-                    key="tab-2"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="space-y-6 text-left"
-                  >
-                    {/* Channel Header */}
-                    <div className="flex items-center justify-between bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-[#2C5098]/10 text-[#2C5098] border border-[#2C5098]/20 flex items-center justify-center shrink-0">
-                          <Icon icon="ph:bell-simple-ringing-duotone" className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <h4 className="text-sm sm:text-base font-bold text-slate-900 leading-tight">
-                            Automated Email & In-Portal Updates
-                          </h4>
-                          <p className="text-xs text-slate-500 font-medium mt-0.5">
-                            Official email alerts & real-time in-app activity tracking
+                        <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 relative overflow-hidden">
+                          <p className="text-[10px] font-mono font-bold text-emerald-700 uppercase">AMOUNT PAID</p>
+                          <p className="text-lg sm:text-xl font-sans font-extrabold text-emerald-800 mt-1">Rp 37,200,000</p>
+                          <p className="text-[11px] text-emerald-700 font-bold mt-0.5 flex items-center gap-1">
+                            <Icon icon="ph:check-circle-fill" className="w-3.5 h-3.5" />
+                            100% Settled & Verified
                           </p>
                         </div>
+                        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                          <p className="text-[10px] font-mono font-bold text-slate-400 uppercase">BALANCE DUE</p>
+                          <p className="text-lg sm:text-xl font-sans font-extrabold text-slate-900 mt-1">Rp 0</p>
+                          <p className="text-[11px] text-slate-500 mt-0.5">All Milestones Settled</p>
+                        </div>
                       </div>
-                      <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 flex items-center gap-1.5 font-mono shadow-2xs">
-                        <Icon icon="ph:broadcast-bold" className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        Live Sync Active
-                      </span>
-                    </div>
 
-                    {/* Live Previews */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-                      {/* In-Portal Activity Feed Card */}
-                      <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
-                        <div className="flex items-center justify-between pb-1.5 border-b border-slate-200">
-                          <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                            <Icon icon="ph:broadcast-duotone" className="w-4 h-4 text-[#2C5098]" />
-                            In-Portal Live Activity
-                          </span>
-                          <span className="px-2 py-0.5 rounded-md text-[9px] font-mono font-bold bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
-                            Real-Time
-                          </span>
+                      {/* Invoices Breakdown Table */}
+                      <div className="space-y-2.5">
+                        <div className="text-[10px] font-mono font-bold text-slate-400 uppercase px-1">
+                          OFFICIAL INVOICES & DIGITAL RECEIPTS
                         </div>
                         <div className="space-y-2">
-                          <div className="bg-white p-2.5 rounded-xl border border-slate-200/90 shadow-2xs space-y-1">
-                            <div className="flex items-center justify-between">
-                              <span className="px-2 py-0.5 rounded text-[9px] font-mono font-black tracking-wider bg-[#2C5098]/10 text-[#2C5098] border border-[#2C5098]/20">
-                                MILESTONE COMPLETED
-                              </span>
-                              <span className="text-[9px] text-slate-400 font-mono">10m ago</span>
+                          <div className="p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-[#2C5098]/40 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-2xs">
+                            <div className="flex items-center gap-3">
+                              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center shrink-0">
+                                <Icon icon="ph:receipt-duotone" className="w-4 h-4" />
+                              </div>
+                              <div>
+                                <div className="flex items-center gap-2">
+                                  <span className="font-mono text-xs font-bold text-slate-900">INV-202607-001</span>
+                                  <span className="px-2.5 py-0.5 rounded-lg text-[10px] font-mono font-black tracking-wide bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 flex items-center gap-1 shadow-2xs">
+                                    <Icon icon="ph:check-bold" className="w-2.5 h-2.5" />
+                                    PAID
+                                  </span>
+                                </div>
+                                <p className="text-xs text-slate-500">Milestone 1: Down Payment (50%) • Rp 18,600,000</p>
+                              </div>
                             </div>
-                            <p className="text-xs font-bold text-slate-900">Sprint 2 Backend & Database Ready</p>
-                            <p className="text-[11px] text-slate-500">Staging URL deployed & ready for live preview testing.</p>
+                            <button className="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-[#2C5098]/10 text-[#2C5098] border border-slate-200 hover:border-[#2C5098]/30 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer self-end sm:self-auto">
+                              <Icon icon="ph:download-simple-bold" className="w-3.5 h-3.5" />
+                              Download PDF
+                            </button>
                           </div>
-                          <div className="bg-white p-2.5 rounded-xl border border-slate-200/90 shadow-2xs space-y-1">
-                            <div className="flex items-center justify-between">
-                              <span className="px-2 py-0.5 rounded text-[9px] font-mono font-black tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200/80">
-                                INVOICE SETTLED
-                              </span>
-                              <span className="text-[9px] text-slate-400 font-mono">1h ago</span>
+
+                          <div className="p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-[#2C5098]/40 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-2xs">
+                            <div className="flex items-center gap-3">
+                              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center shrink-0">
+                                <Icon icon="ph:receipt-duotone" className="w-4 h-4" />
+                              </div>
+                              <div>
+                                <div className="flex items-center gap-2">
+                                  <span className="font-mono text-xs font-bold text-slate-900">INV-202608-002</span>
+                                  <span className="px-2.5 py-0.5 rounded-lg text-[10px] font-mono font-black tracking-wide bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 flex items-center gap-1 shadow-2xs">
+                                    <Icon icon="ph:check-bold" className="w-2.5 h-2.5" />
+                                    PAID
+                                  </span>
+                                </div>
+                                <p className="text-xs text-slate-500">Milestone 2: Final Handover (50%) • Rp 18,600,000</p>
+                              </div>
                             </div>
-                            <p className="text-xs font-bold text-slate-900">INV-202607-001 Payment Verified</p>
-                            <p className="text-[11px] text-slate-500">Official digital receipt available in Invoices tab.</p>
+                            <button className="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-[#2C5098]/10 text-[#2C5098] border border-slate-200 hover:border-[#2C5098]/30 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer self-end sm:self-auto">
+                              <Icon icon="ph:download-simple-bold" className="w-3.5 h-3.5" />
+                              Download PDF
+                            </button>
                           </div>
                         </div>
                       </div>
 
-                      {/* Email Notification Card */}
-                      <div className="p-4 rounded-2xl bg-[#2C5098]/5 border border-[#2C5098]/20 space-y-2.5">
-                        <div className="flex items-center justify-between pb-1.5 border-b border-[#2C5098]/20">
-                          <span className="text-xs font-bold text-[#23385B] flex items-center gap-1.5">
-                            <Icon icon="ph:envelope-simple-duotone" className="w-4 h-4 text-[#2C5098]" />
-                            Email Notification Digest
-                          </span>
-                          <span className="px-2 py-0.5 rounded-md text-[9px] font-mono font-bold bg-[#2C5098]/10 text-[#23385B] border border-[#2C5098]/20">
-                            Auto-Dispatch
-                          </span>
-                        </div>
-                        <div className="bg-white p-3 rounded-xl border border-slate-200/80 shadow-2xs space-y-2 text-xs text-slate-800">
-                          <div>
-                            <p className="text-[10px] font-mono text-slate-400">To: timur@example.com</p>
-                            <p className="font-semibold text-slate-900 mt-0.5">[SejatiDimedia] Milestone 2 Completed: Preview Ready</p>
+                      {/* Guarantee & Verification Seal */}
+                      <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-500 font-sans">
+                        <span className="flex items-center gap-1.5 text-emerald-700 font-medium">
+                          <Icon icon="ph:shield-check-fill" className="w-4 h-4 text-emerald-600" />
+                          Protected by 30-Day Bug-Free Guarantee & Digital Encryption
+                        </span>
+                        <span className="font-mono text-slate-400">Escrow / Direct Transfer Verified</span>
+                      </div>
+                    </motion.div>
+                  )}
+
+                  {/* TAB 2: Real-Time Dispatch & Alerts (Email & In-Portal Feed) */}
+                  {portalActiveTab === 2 && (
+                    <motion.div
+                      key="tab-2"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="space-y-6 text-left"
+                    >
+                      {/* Channel Header */}
+                      <div className="flex items-center justify-between bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-xl bg-[#2C5098]/10 text-[#2C5098] border border-[#2C5098]/20 flex items-center justify-center shrink-0">
+                            <Icon icon="ph:bell-simple-ringing-duotone" className="w-5 h-5" />
                           </div>
-                          <p className="text-slate-600 leading-relaxed text-[11px]">
-                            Hello Timur, all Sprint 2 deliverables have passed QA testing. You can review the live staging build at:
-                          </p>
-                          <div className="p-2 rounded-lg bg-slate-50 border border-slate-200 font-mono text-[10px] text-[#2C5098] font-bold break-all">
-                            https://staging.sejatidimedia.web.id/demo
+                          <div>
+                            <h4 className="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+                              Automated Email & In-Portal Updates
+                            </h4>
+                            <p className="text-xs text-slate-500 font-medium mt-0.5">
+                              Official email alerts & real-time in-app activity tracking
+                            </p>
+                          </div>
+                        </div>
+                        <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 flex items-center gap-1.5 font-mono shadow-2xs">
+                          <Icon icon="ph:broadcast-bold" className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                          Live Sync Active
+                        </span>
+                      </div>
+
+                      {/* Live Previews */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                        {/* In-Portal Activity Feed Card */}
+                        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                          <div className="flex items-center justify-between pb-1.5 border-b border-slate-200">
+                            <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                              <Icon icon="ph:broadcast-duotone" className="w-4 h-4 text-[#2C5098]" />
+                              In-Portal Live Activity
+                            </span>
+                            <span className="px-2 py-0.5 rounded-md text-[9px] font-mono font-bold bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
+                              Real-Time
+                            </span>
+                          </div>
+                          <div className="space-y-2">
+                            <div className="bg-white p-2.5 rounded-xl border border-slate-200/90 shadow-2xs space-y-1">
+                              <div className="flex items-center justify-between">
+                                <span className="px-2 py-0.5 rounded text-[9px] font-mono font-black tracking-wider bg-[#2C5098]/10 text-[#2C5098] border border-[#2C5098]/20">
+                                  MILESTONE COMPLETED
+                                </span>
+                                <span className="text-[9px] text-slate-400 font-mono">10m ago</span>
+                              </div>
+                              <p className="text-xs font-bold text-slate-900">Sprint 2 Backend & Database Ready</p>
+                              <p className="text-[11px] text-slate-500">Staging URL deployed & ready for live preview testing.</p>
+                            </div>
+                            <div className="bg-white p-2.5 rounded-xl border border-slate-200/90 shadow-2xs space-y-1">
+                              <div className="flex items-center justify-between">
+                                <span className="px-2 py-0.5 rounded text-[9px] font-mono font-black tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                                  INVOICE SETTLED
+                                </span>
+                                <span className="text-[9px] text-slate-400 font-mono">1h ago</span>
+                              </div>
+                              <p className="text-xs font-bold text-slate-900">INV-202607-001 Payment Verified</p>
+                              <p className="text-[11px] text-slate-500">Official digital receipt available in Invoices tab.</p>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Email Notification Card */}
+                        <div className="p-4 rounded-2xl bg-[#2C5098]/5 border border-[#2C5098]/20 space-y-2.5">
+                          <div className="flex items-center justify-between pb-1.5 border-b border-[#2C5098]/20">
+                            <span className="text-xs font-bold text-[#23385B] flex items-center gap-1.5">
+                              <Icon icon="ph:envelope-simple-duotone" className="w-4 h-4 text-[#2C5098]" />
+                              Email Notification Digest
+                            </span>
+                            <span className="px-2 py-0.5 rounded-md text-[9px] font-mono font-bold bg-[#2C5098]/10 text-[#23385B] border border-[#2C5098]/20">
+                              Auto-Dispatch
+                            </span>
+                          </div>
+                          <div className="bg-white p-3 rounded-xl border border-slate-200/80 shadow-2xs space-y-2 text-xs text-slate-800">
+                            <div>
+                              <p className="text-[10px] font-mono text-slate-400">To: timur@example.com</p>
+                              <p className="font-semibold text-slate-900 mt-0.5">[SejatiDimedia] Milestone 2 Completed: Preview Ready</p>
+                            </div>
+                            <p className="text-slate-600 leading-relaxed text-[11px]">
+                              Hello Timur, all Sprint 2 deliverables have passed QA testing. You can review the live staging build at:
+                            </p>
+                            <div className="p-2 rounded-lg bg-slate-50 border border-slate-200 font-mono text-[10px] text-[#2C5098] font-bold break-all">
+                              https://staging.sejatidimedia.web.id/demo
+                            </div>
                           </div>
                         </div>
                       </div>
-                    </div>
-                  </motion.div>
-                )}
-              </div>
+                    </motion.div>
+                  )}
+                </div>
               </div>
             </BlueMeshFrame>
           </div>
@@ -1482,49 +1482,49 @@ export default function AgencyLanding({
                   {/* Visual Artifact: Multi-Tier Architecture Diagram */}
                   <BlueMeshFrame className="rounded-2xl p-3 sm:p-3.5 border border-[#2C5098]/25 shadow-sm">
                     <div className="p-3.5 rounded-xl bg-white border border-black/[0.05] shadow-[0_10px_28px_-8px_rgba(15,23,42,0.18)] space-y-2">
-                    <div className="text-[11px] font-sans font-semibold text-slate-700 flex items-center justify-between pb-1.5 border-b border-slate-200/60">
-                      <span className="flex items-center gap-1.5">
-                        <Icon icon="ph:stack-bold" className="w-3.5 h-3.5 text-[#2C5098]" />
-                        {language === 'en' ? 'Decoupled Layer Architecture' : 'Lapisan Arsitektur Terisolasi'}
-                      </span>
-                      <span className="text-emerald-700 text-[10px] font-medium flex items-center gap-1">
-                        <Icon icon="ph:check-circle-bold" className="w-3.5 h-3.5" />
-                        {language === 'en' ? 'Standardized' : 'Terstandarisasi'}
-                      </span>
+                      <div className="text-[11px] font-sans font-semibold text-slate-700 flex items-center justify-between pb-1.5 border-b border-slate-200/60">
+                        <span className="flex items-center gap-1.5">
+                          <Icon icon="ph:stack-bold" className="w-3.5 h-3.5 text-[#2C5098]" />
+                          {language === 'en' ? 'Decoupled Layer Architecture' : 'Lapisan Arsitektur Terisolasi'}
+                        </span>
+                        <span className="text-emerald-700 text-[10px] font-medium flex items-center gap-1">
+                          <Icon icon="ph:check-circle-bold" className="w-3.5 h-3.5" />
+                          {language === 'en' ? 'Standardized' : 'Terstandarisasi'}
+                        </span>
+                      </div>
+
+                      <div className="space-y-1.5 text-xs font-sans">
+                        <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
+                          <div className="flex items-center gap-2">
+                            <Icon icon="ph:browsers-bold" className="w-3.5 h-3.5 text-[#2C5098] shrink-0" />
+                            <span className="font-semibold text-slate-800 text-[11px]">
+                              {language === 'en' ? 'Presentation Layer' : 'Lapisan Antarmuka (UI)'}
+                            </span>
+                          </div>
+                          <span className="text-[10px] font-mono text-slate-500">React • Next.js • Tailwind</span>
+                        </div>
+
+                        <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white border border-blue-200/70 shadow-2xs bg-blue-50/20">
+                          <div className="flex items-center gap-2">
+                            <Icon icon="ph:cpu-bold" className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+                            <span className="font-semibold text-slate-800 text-[11px]">
+                              {language === 'en' ? 'Core Business Logic' : 'Logika Bisnis & Domain'}
+                            </span>
+                          </div>
+                          <span className="text-[10px] font-mono text-slate-500">Decoupled Services</span>
+                        </div>
+
+                        <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
+                          <div className="flex items-center gap-2">
+                            <Icon icon="ph:database-bold" className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                            <span className="font-semibold text-slate-800 text-[11px]">
+                              {language === 'en' ? 'Data & Storage Tier' : 'Akses Data & Database'}
+                            </span>
+                          </div>
+                          <span className="text-[10px] font-mono text-slate-500">PostgreSQL • Prisma • API</span>
+                        </div>
+                      </div>
                     </div>
-
-                    <div className="space-y-1.5 text-xs font-sans">
-                      <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
-                        <div className="flex items-center gap-2">
-                          <Icon icon="ph:browsers-bold" className="w-3.5 h-3.5 text-[#2C5098] shrink-0" />
-                          <span className="font-semibold text-slate-800 text-[11px]">
-                            {language === 'en' ? 'Presentation Layer' : 'Lapisan Antarmuka (UI)'}
-                          </span>
-                        </div>
-                        <span className="text-[10px] font-mono text-slate-500">React • Next.js • Tailwind</span>
-                      </div>
-
-                      <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white border border-blue-200/70 shadow-2xs bg-blue-50/20">
-                        <div className="flex items-center gap-2">
-                          <Icon icon="ph:cpu-bold" className="w-3.5 h-3.5 text-blue-500 shrink-0" />
-                          <span className="font-semibold text-slate-800 text-[11px]">
-                            {language === 'en' ? 'Core Business Logic' : 'Logika Bisnis & Domain'}
-                          </span>
-                        </div>
-                        <span className="text-[10px] font-mono text-slate-500">Decoupled Services</span>
-                      </div>
-
-                      <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
-                        <div className="flex items-center gap-2">
-                          <Icon icon="ph:database-bold" className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                          <span className="font-semibold text-slate-800 text-[11px]">
-                            {language === 'en' ? 'Data & Storage Tier' : 'Akses Data & Database'}
-                          </span>
-                        </div>
-                        <span className="text-[10px] font-mono text-slate-500">PostgreSQL • Prisma • API</span>
-                      </div>
-                    </div>
-                  </div>
                   </BlueMeshFrame>
                 </div>
 
@@ -1572,41 +1572,41 @@ export default function AgencyLanding({
                   {/* Visual Artifact: Simulated IDE / Code Quality & Testing Window */}
                   <BlueMeshFrame className="rounded-2xl p-3 sm:p-3.5 border border-[#2C5098]/25 shadow-sm">
                     <div className="p-3.5 rounded-xl bg-white border border-black/[0.05] shadow-[0_10px_28px_-8px_rgba(15,23,42,0.18)] space-y-2">
-                    <div className="flex items-center justify-between pb-1.5 border-b border-slate-200/60">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
-                        <span className="text-[10px] font-mono text-slate-500 ml-1.5">system-test.ts</span>
+                      <div className="flex items-center justify-between pb-1.5 border-b border-slate-200/60">
+                        <div className="flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
+                          <span className="text-[10px] font-mono text-slate-500 ml-1.5">system-test.ts</span>
+                        </div>
+                        <span className="text-[10px] font-sans font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60 flex items-center gap-1">
+                          <Icon icon="ph:check-bold" className="w-2.5 h-2.5 text-emerald-600" />
+                          {language === 'en' ? 'Tests Passed (100%)' : 'Testing Lulus (100%)'}
+                        </span>
                       </div>
-                      <span className="text-[10px] font-sans font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60 flex items-center gap-1">
-                        <Icon icon="ph:check-bold" className="w-2.5 h-2.5 text-emerald-600" />
-                        {language === 'en' ? 'Tests Passed (100%)' : 'Testing Lulus (100%)'}
-                      </span>
-                    </div>
 
-                    <div className="p-2.5 rounded-xl bg-white border border-slate-200/80 font-mono text-[11px] leading-relaxed text-slate-700 space-y-1">
-                      <div className="text-slate-400">// {language === 'en' ? 'Multi-scenario functional verification' : 'Pengujian fungsional alur sistem'}</div>
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1.5">
-                          <Icon icon="ph:check-circle-fill" className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                          <span className="text-slate-800 font-semibold">test(&#39;business_logic_flow&#39;)</span>
+                      <div className="p-2.5 rounded-xl bg-white border border-slate-200/80 font-mono text-[11px] leading-relaxed text-slate-700 space-y-1">
+                        <div className="text-slate-400">// {language === 'en' ? 'Multi-scenario functional verification' : 'Pengujian fungsional alur sistem'}</div>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-1.5">
+                            <Icon icon="ph:check-circle-fill" className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                            <span className="text-slate-800 font-semibold">test(&#39;business_logic_flow&#39;)</span>
+                          </div>
+                          <span className="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.5 rounded">PASSED</span>
                         </div>
-                        <span className="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.5 rounded">PASSED</span>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1.5">
-                          <Icon icon="ph:check-circle-fill" className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                          <span className="text-slate-800 font-semibold">test(&#39;strict_type_contracts&#39;)</span>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-1.5">
+                            <Icon icon="ph:check-circle-fill" className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                            <span className="text-slate-800 font-semibold">test(&#39;strict_type_contracts&#39;)</span>
+                          </div>
+                          <span className="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.5 rounded">PASSED</span>
                         </div>
-                        <span className="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.5 rounded">PASSED</span>
-                      </div>
-                      <div className="text-[10px] text-slate-500 pt-0.5 border-t border-slate-100 flex items-center gap-1.5">
-                        <Icon icon="ph:shield-check-bold" className="w-3.5 h-3.5 text-blue-500 shrink-0" />
-                        <span>{language === 'en' ? 'Zero runtime exceptions in production' : 'Nol runtime error pada skenario uji'}</span>
+                        <div className="text-[10px] text-slate-500 pt-0.5 border-t border-slate-100 flex items-center gap-1.5">
+                          <Icon icon="ph:shield-check-bold" className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+                          <span>{language === 'en' ? 'Zero runtime exceptions in production' : 'Nol runtime error pada skenario uji'}</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
                   </BlueMeshFrame>
                 </div>
 
@@ -1654,43 +1654,43 @@ export default function AgencyLanding({
                   {/* Visual Artifact: Security Checklist Rows */}
                   <BlueMeshFrame className="rounded-2xl p-3 sm:p-3.5 border border-[#2C5098]/25 shadow-sm">
                     <div className="p-3.5 rounded-xl bg-white border border-black/[0.05] shadow-[0_10px_28px_-8px_rgba(15,23,42,0.18)] space-y-2">
-                    <div className="text-[11px] font-sans font-semibold text-slate-700 flex items-center justify-between pb-1.5 border-b border-slate-200/60">
-                      <span className="flex items-center gap-1.5">
-                        <Icon icon="ph:lock-key-bold" className="w-3.5 h-3.5 text-[#2C5098]" />
-                        {language === 'en' ? 'Security Protection Checklist' : 'Lapisan Proteksi Keamanan'}
-                      </span>
-                      <span className="text-emerald-700 text-[10px] font-medium flex items-center gap-1">
-                        <Icon icon="ph:shield-check-fill" className="w-3.5 h-3.5" />
-                        {language === 'en' ? 'Protected' : 'Terlindungi'}
-                      </span>
-                    </div>
-
-                    <div className="space-y-1.5 text-xs font-sans">
-                      <div className="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
-                        <Icon icon="ph:check-circle-fill" className="w-4 h-4 text-emerald-600 shrink-0" />
-                        <div className="min-w-0 flex-1 text-[11px]">
-                          <span className="font-semibold text-slate-800">
-                            {language === 'en' ? 'Input Sanitization' : 'Sanitasi Input & SQL Injection'}
-                          </span>
-                          <span className="text-slate-500 block text-[10px]">
-                            {language === 'en' ? 'Prevents malicious code execution' : 'Mencegah manipulasi query dan skrip berbahaya'}
-                          </span>
-                        </div>
+                      <div className="text-[11px] font-sans font-semibold text-slate-700 flex items-center justify-between pb-1.5 border-b border-slate-200/60">
+                        <span className="flex items-center gap-1.5">
+                          <Icon icon="ph:lock-key-bold" className="w-3.5 h-3.5 text-[#2C5098]" />
+                          {language === 'en' ? 'Security Protection Checklist' : 'Lapisan Proteksi Keamanan'}
+                        </span>
+                        <span className="text-emerald-700 text-[10px] font-medium flex items-center gap-1">
+                          <Icon icon="ph:shield-check-fill" className="w-3.5 h-3.5" />
+                          {language === 'en' ? 'Protected' : 'Terlindungi'}
+                        </span>
                       </div>
 
-                      <div className="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
-                        <Icon icon="ph:check-circle-fill" className="w-4 h-4 text-emerald-600 shrink-0" />
-                        <div className="min-w-0 flex-1 text-[11px]">
-                          <span className="font-semibold text-slate-800">
-                            {language === 'en' ? 'Isolated Environment Secrets' : 'Isolasi Kredensial Server'}
-                          </span>
-                          <span className="text-slate-500 block text-[10px]">
-                            {language === 'en' ? 'Zero hardcoded API keys or passwords' : 'Kunci API dan password terenkripsi aman'}
-                          </span>
+                      <div className="space-y-1.5 text-xs font-sans">
+                        <div className="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
+                          <Icon icon="ph:check-circle-fill" className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <div className="min-w-0 flex-1 text-[11px]">
+                            <span className="font-semibold text-slate-800">
+                              {language === 'en' ? 'Input Sanitization' : 'Sanitasi Input & SQL Injection'}
+                            </span>
+                            <span className="text-slate-500 block text-[10px]">
+                              {language === 'en' ? 'Prevents malicious code execution' : 'Mencegah manipulasi query dan skrip berbahaya'}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
+                          <Icon icon="ph:check-circle-fill" className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <div className="min-w-0 flex-1 text-[11px]">
+                            <span className="font-semibold text-slate-800">
+                              {language === 'en' ? 'Isolated Environment Secrets' : 'Isolasi Kredensial Server'}
+                            </span>
+                            <span className="text-slate-500 block text-[10px]">
+                              {language === 'en' ? 'Zero hardcoded API keys or passwords' : 'Kunci API dan password terenkripsi aman'}
+                            </span>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
                   </BlueMeshFrame>
                 </div>
 
@@ -1738,49 +1738,49 @@ export default function AgencyLanding({
                   {/* Visual Artifact: Deliverables Blueprint Checklist */}
                   <BlueMeshFrame className="rounded-2xl p-3 sm:p-3.5 border border-[#2C5098]/25 shadow-sm">
                     <div className="p-3.5 rounded-xl bg-white border border-black/[0.05] shadow-[0_10px_28px_-8px_rgba(15,23,42,0.18)] space-y-2">
-                    <div className="text-[11px] font-sans font-semibold text-slate-700 flex items-center justify-between pb-1.5 border-b border-slate-200/60">
-                      <span className="flex items-center gap-1.5">
-                        <Icon icon="ph:files-bold" className="w-3.5 h-3.5 text-[#2C5098]" />
-                        {language === 'en' ? 'Deliverable Documentation Kit' : 'Paket Dokumentasi Serah Terima'}
-                      </span>
-                      <span className="text-[#2C5098] text-[10px] font-medium flex items-center gap-1">
-                        <Icon icon="ph:file-text-bold" className="w-3.5 h-3.5" />
-                        {language === 'en' ? 'Full Access' : 'Akses Penuh'}
-                      </span>
+                      <div className="text-[11px] font-sans font-semibold text-slate-700 flex items-center justify-between pb-1.5 border-b border-slate-200/60">
+                        <span className="flex items-center gap-1.5">
+                          <Icon icon="ph:files-bold" className="w-3.5 h-3.5 text-[#2C5098]" />
+                          {language === 'en' ? 'Deliverable Documentation Kit' : 'Paket Dokumentasi Serah Terima'}
+                        </span>
+                        <span className="text-[#2C5098] text-[10px] font-medium flex items-center gap-1">
+                          <Icon icon="ph:file-text-bold" className="w-3.5 h-3.5" />
+                          {language === 'en' ? 'Full Access' : 'Akses Penuh'}
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-sans">
+                        <div className="p-2 rounded-xl bg-white border border-slate-200/80 shadow-2xs space-y-0.5">
+                          <div className="font-semibold text-slate-800 text-[11px] flex items-center gap-1">
+                            <Icon icon="ph:terminal-window-bold" className="w-3.5 h-3.5 text-[#2C5098]" />
+                            <span>README.md</span>
+                          </div>
+                          <div className="text-[10px] text-slate-500">
+                            {language === 'en' ? 'Server setup guide' : 'Panduan instalasi server'}
+                          </div>
+                        </div>
+
+                        <div className="p-2 rounded-xl bg-white border border-slate-200/80 shadow-2xs space-y-0.5">
+                          <div className="font-semibold text-slate-800 text-[11px] flex items-center gap-1">
+                            <Icon icon="ph:database-bold" className="w-3.5 h-3.5 text-[#2C5098]" />
+                            <span>Schema ERD</span>
+                          </div>
+                          <div className="text-[10px] text-slate-500">
+                            {language === 'en' ? 'Database relationships' : 'Struktur relasi data'}
+                          </div>
+                        </div>
+
+                        <div className="p-2 rounded-xl bg-white border border-slate-200/80 shadow-2xs space-y-0.5">
+                          <div className="font-semibold text-slate-800 text-[11px] flex items-center gap-1">
+                            <Icon icon="ph:code-bold" className="w-3.5 h-3.5 text-[#2C5098]" />
+                            <span>API Specs</span>
+                          </div>
+                          <div className="text-[10px] text-slate-500">
+                            {language === 'en' ? 'Endpoint documentation' : 'Dokumentasi endpoint'}
+                          </div>
+                        </div>
+                      </div>
                     </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-sans">
-                      <div className="p-2 rounded-xl bg-white border border-slate-200/80 shadow-2xs space-y-0.5">
-                        <div className="font-semibold text-slate-800 text-[11px] flex items-center gap-1">
-                          <Icon icon="ph:terminal-window-bold" className="w-3.5 h-3.5 text-[#2C5098]" />
-                          <span>README.md</span>
-                        </div>
-                        <div className="text-[10px] text-slate-500">
-                          {language === 'en' ? 'Server setup guide' : 'Panduan instalasi server'}
-                        </div>
-                      </div>
-
-                      <div className="p-2 rounded-xl bg-white border border-slate-200/80 shadow-2xs space-y-0.5">
-                        <div className="font-semibold text-slate-800 text-[11px] flex items-center gap-1">
-                          <Icon icon="ph:database-bold" className="w-3.5 h-3.5 text-[#2C5098]" />
-                          <span>Schema ERD</span>
-                        </div>
-                        <div className="text-[10px] text-slate-500">
-                          {language === 'en' ? 'Database relationships' : 'Struktur relasi data'}
-                        </div>
-                      </div>
-
-                      <div className="p-2 rounded-xl bg-white border border-slate-200/80 shadow-2xs space-y-0.5">
-                        <div className="font-semibold text-slate-800 text-[11px] flex items-center gap-1">
-                          <Icon icon="ph:code-bold" className="w-3.5 h-3.5 text-[#2C5098]" />
-                          <span>API Specs</span>
-                        </div>
-                        <div className="text-[10px] text-slate-500">
-                          {language === 'en' ? 'Endpoint documentation' : 'Dokumentasi endpoint'}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
                   </BlueMeshFrame>
                 </div>
 
@@ -3474,7 +3474,7 @@ export default function AgencyLanding({
                       {/* Section 01: Name and Email in Luxury Modular Surfaces */}
                       <div className="space-y-2 text-left">
                         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
-                          01 // IDENTITAS & KONTAK
+                          01 IDENTITAS & KONTAK
                         </span>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           {/* Name Field */}
@@ -3520,7 +3520,7 @@ export default function AgencyLanding({
                       {/* Section 02: Service Selection (Rich Interactive Vector Chips) */}
                       <div className="space-y-2 text-left">
                         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
-                          02 // PILIH JENIS LAYANAN
+                          02 PILIH JENIS LAYANAN
                         </span>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                           {[
@@ -3591,7 +3591,7 @@ export default function AgencyLanding({
                       {/* Section 03: Project Scale (Interactive 3-Pill Switcher) */}
                       <div className="space-y-2 text-left">
                         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
-                          03 // ESTIMASI SKALA PROYEK
+                          03 ESTIMASI SKALA PROYEK
                         </span>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                           {[
@@ -3639,7 +3639,7 @@ export default function AgencyLanding({
                       {/* Section 04: Project Details Textarea */}
                       <div className="space-y-2 text-left">
                         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
-                          04 // DETAIL & KEBUTUHAN KHUSUS
+                          04 DETAIL & KEBUTUHAN KHUSUS
                         </span>
                         <div className="p-3.5 rounded-2xl bg-white border border-slate-200/90 hover:border-slate-300 focus-within:bg-white focus-within:border-[#2C5098] focus-within:ring-4 focus-within:ring-[#2C5098]/15 transition-all shadow-2xs space-y-1">
                           <label className="text-[10px] font-mono text-slate-400 uppercase font-bold tracking-wider block" htmlFor="form-details">
