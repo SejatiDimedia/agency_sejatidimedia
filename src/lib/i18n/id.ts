@@ -149,6 +149,10 @@ export const id = {
       {
         title: "Integrasi AI / LLM",
         desc: "Mengintegrasikan kecerdasan buatan, custom AI agent, workflow otomatisasi cerdas, dan Large Language Models (LLM) langsung ke dalam sistem aplikasi bisnis Anda.",
+      },
+      {
+        title: "Code Audit & Bug Fixing",
+        desc: "Perbaikan bug, refactoring struktur kode, dan peningkatan keamanan untuk aplikasi existing maupun hasil vibe coding agar lebih stabil dan siap production.",
       }
     ]
   },

@@ -149,6 +149,10 @@ export const en = {
       {
         title: "AI & LLM Integration",
         desc: "Integrating artificial intelligence, custom AI agents, intelligent workflows, and Large Language Models (LLM) directly into your business application stack.",
+      },
+      {
+        title: "Code Audit & Bug Fixing",
+        desc: "Fixing bugs, refactoring code structure, and hardening security for existing or vibe-coded applications so they run reliably in production.",
       }
     ]
   },

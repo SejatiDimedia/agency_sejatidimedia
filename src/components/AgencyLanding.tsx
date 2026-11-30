@@ -23,6 +23,7 @@ const SERVICE_IMAGES = [
   '/service_mobile_app.webp',
   '/service_saas_app.webp',
   '/service_ai_llm.webp',
+  '/service_vibe_rescue.webp',
 ];
 
 function BlueMeshFrame({
