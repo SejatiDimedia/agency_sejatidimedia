@@ -4,6 +4,7 @@ import { MessageSquare, X, Send, User, Loader2, Maximize2, Minimize2 } from 'luc
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import Pusher from 'pusher-js';
+import { useLanguage } from '../lib/i18n/LanguageContext';
 
 type Message = {
   role: 'user' | 'ai';
@@ -11,6 +12,7 @@ type Message = {
 };
 
 export default function AiChatWidget() {
+  const { language } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
@@ -213,6 +215,14 @@ export default function AiChatWidget() {
             exit={{ scale: 0, opacity: 0 }}
             className="fixed bottom-20 right-3 sm:bottom-6 sm:right-6 z-[100] flex items-center justify-center group"
           >
+            {/* Hover Speech-Bubble Tooltip */}
+            <div
+              role="tooltip"
+              className="pointer-events-none absolute right-full mr-3.5 whitespace-nowrap rounded-2xl rounded-br-sm bg-white px-4 py-2.5 text-sm font-medium text-slate-800 border border-slate-200/80 shadow-lg shadow-slate-900/10 opacity-0 translate-x-2 transition-all duration-200 ease-out group-hover:opacity-100 group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:translate-x-0"
+            >
+              {language === 'en' ? 'Hi! How can I help?' : 'Hai! Mau tanya apa?'}
+            </div>
+
             {/* Circular Scroll Progress Ring SVG */}
             <svg
               className="absolute -inset-1.5 w-[56px] h-[56px] sm:w-[60px] sm:h-[60px] -rotate-90 pointer-events-none drop-shadow-[0_2px_8px_rgba(44,80,152,0.25)]"
@@ -368,34 +378,30 @@ export default function AiChatWidget() {
             </div>
 
             {/* Messages Area (Smooth scrollable) */}
-            <div 
-              className={`flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain custom-scrollbar touch-pan-y ${
-                isExpanded ? 'p-6 space-y-4' : 'p-4 space-y-3.5'
-              }`}
+            <div
+              className={`flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain custom-scrollbar touch-pan-y ${isExpanded ? 'p-6 space-y-4' : 'p-4 space-y-3.5'
+                }`}
               style={{ WebkitOverflowScrolling: 'touch' }}
             >
               {messages.map((msg, idx) => (
                 <div key={idx} className={`flex items-end gap-2.5 w-full min-w-0 ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
                   {/* Avatar */}
-                  <div className={`shrink-0 ${isExpanded ? 'w-7.5 h-7.5' : 'w-6.5 h-6.5'} rounded-full overflow-hidden flex items-center justify-center shadow-2xs ${
-                    msg.role === 'user' ? 'bg-[#23385B] text-white' : 'bg-[#2C5098]/10 border border-[#2C5098]/20'
-                  }`}>
+                  <div className={`shrink-0 ${isExpanded ? 'w-7.5 h-7.5' : 'w-6.5 h-6.5'} rounded-full overflow-hidden flex items-center justify-center shadow-2xs ${msg.role === 'user' ? 'bg-[#23385B] text-white' : 'bg-[#2C5098]/10 border border-[#2C5098]/20'
+                    }`}>
                     {msg.role === 'user' ? <User className={isExpanded ? 'w-4 h-4' : 'w-3.5 h-3.5'} /> : <img src="/ai-gif2.gif" className="w-full h-full object-cover scale-110" />}
                   </div>
 
                   {/* Bubble */}
-                  <div className={`${isExpanded ? 'max-w-[85%] sm:max-w-[80%] px-5 py-3.5 text-[13.5px]' : 'max-w-[86%] px-4 py-3 text-[12.5px]'} min-w-0 max-w-full overflow-hidden break-words leading-relaxed rounded-2xl ${
-                    msg.role === 'user'
+                  <div className={`${isExpanded ? 'max-w-[85%] sm:max-w-[80%] px-5 py-3.5 text-[13.5px]' : 'max-w-[86%] px-4 py-3 text-[12.5px]'} min-w-0 max-w-full overflow-hidden break-words leading-relaxed rounded-2xl ${msg.role === 'user'
                       ? 'bg-gradient-to-br from-[#2C5098] to-[#1E315B] text-white rounded-br-xs shadow-xs'
                       : 'bg-white border border-slate-200/90 text-slate-800 rounded-bl-xs shadow-xs'
-                  }`}>
+                    }`}>
                     {msg.role === 'user' ? (
                       <p className="whitespace-pre-wrap break-words">{msg.text}</p>
                     ) : (
-                      <div className={`prose prose-sm max-w-none text-slate-800 break-words ${
-                        isExpanded ? 'text-[13.5px] leading-relaxed' : 'text-[12.5px] leading-relaxed'
-                      }`}>
-                        <ReactMarkdown 
+                      <div className={`prose prose-sm max-w-none text-slate-800 break-words ${isExpanded ? 'text-[13.5px] leading-relaxed' : 'text-[12.5px] leading-relaxed'
+                        }`}>
+                        <ReactMarkdown
                           remarkPlugins={[remarkGfm]}
                           components={{
                             h1: ({ node, ...props }) => (
@@ -496,16 +502,14 @@ export default function AiChatWidget() {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ketik pesan Anda..."
                   disabled={isLoading}
-                  className={`w-full pl-4 pr-11 bg-slate-50 focus:bg-white border border-slate-200 rounded-xl sm:rounded-2xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#2C5098] focus:ring-1 focus:ring-[#2C5098] transition-all disabled:opacity-50 ${
-                    isExpanded ? 'py-3 text-sm' : 'py-2.5 text-xs'
-                  }`}
+                  className={`w-full pl-4 pr-11 bg-slate-50 focus:bg-white border border-slate-200 rounded-xl sm:rounded-2xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#2C5098] focus:ring-1 focus:ring-[#2C5098] transition-all disabled:opacity-50 ${isExpanded ? 'py-3 text-sm' : 'py-2.5 text-xs'
+                    }`}
                 />
                 <button
                   type="submit"
                   disabled={!input.trim() || isLoading}
-                  className={`absolute right-1.5 flex items-center justify-center rounded-lg sm:rounded-xl bg-gradient-to-br from-[#2C5098] to-[#23385B] hover:from-[#23385B] hover:to-[#2C5098] text-white disabled:bg-slate-200 disabled:text-slate-400 transition-all cursor-pointer shadow-2xs ${
-                    isExpanded ? 'w-9 h-9 right-2' : 'w-7.5 h-7.5'
-                  }`}
+                  className={`absolute right-1.5 flex items-center justify-center rounded-lg sm:rounded-xl bg-gradient-to-br from-[#2C5098] to-[#23385B] hover:from-[#23385B] hover:to-[#2C5098] text-white disabled:bg-slate-200 disabled:text-slate-400 transition-all cursor-pointer shadow-2xs ${isExpanded ? 'w-9 h-9 right-2' : 'w-7.5 h-7.5'
+                    }`}
                 >
                   {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-3.5 h-3.5 ml-0.5" />}
                 </button>
