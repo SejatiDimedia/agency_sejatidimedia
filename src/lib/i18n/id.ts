@@ -333,6 +333,8 @@ export const id = {
     formService3Desc: "Backend & Database",
     formService4Title: "Integrasi AI / LLM",
     formService4Desc: "Custom AI Agent & Automasi",
+    formService5Title: "Code Audit & Bug Fixing",
+    formService5Desc: "Debugging, Refactoring & Security",
     formScopeLabel: "Estimasi Skala Proyek",
     formScope1Title: "MVP / Starter",
     formScope1Desc: "Validasi ide & rilis cepat",

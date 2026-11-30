@@ -333,6 +333,8 @@ export const en = {
     formService3Desc: "Backend & Database",
     formService4Title: "AI & LLM Integration",
     formService4Desc: "Custom AI Agents & Automation",
+    formService5Title: "Code Audit & Bug Fixing",
+    formService5Desc: "Debugging, Refactoring & Security",
     formScopeLabel: "Estimated Project Scope",
     formScope1Title: "MVP / Starter",
     formScope1Desc: "Idea validation & quick launch",

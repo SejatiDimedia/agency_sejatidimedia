@@ -3547,6 +3547,13 @@ export default function AgencyLanding({
                               label: t.contact.formService4Title || 'Integrasi AI / LLM',
                               desc: t.contact.formService4Desc || 'Custom AI Agent & Automasi',
                               icon: 'ph:sparkle-duotone'
+                            },
+                            {
+                              id: 'Code Audit & Bug Fixing',
+                              label: t.contact.formService5Title || 'Code Audit & Bug Fixing',
+                              desc: t.contact.formService5Desc || 'Debugging, Refactoring & Security',
+                              icon: 'ph:shield-check-duotone',
+                              fullWidth: true
                             }
                           ].map((svc) => {
                             const isSelected = formData.service === svc.id;
@@ -3555,7 +3562,7 @@ export default function AgencyLanding({
                                 type="button"
                                 key={svc.id}
                                 onClick={() => setFormData({ ...formData, service: svc.id })}
-                                className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${isSelected
+                                className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${svc.fullWidth ? 'sm:col-span-2' : ''} ${isSelected
                                   ? 'bg-[#2C5098]/10 border-2 border-[#2C5098] text-slate-900 shadow-2xs'
                                   : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-800'
                                   }`}
@@ -3614,15 +3621,15 @@ export default function AgencyLanding({
                                 key={sc.id}
                                 onClick={() => setFormData({ ...formData, scope: sc.id })}
                                 className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between min-h-[64px] ${isSelected
-                                  ? 'bg-slate-900 border-2 border-slate-900 text-white shadow-2xs'
+                                  ? 'bg-[#2C5098] border-2 border-[#2C5098] text-white shadow-2xs'
                                   : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-800'
                                   }`}
                               >
                                 <div className="flex items-center justify-between gap-2">
                                   <span className={`text-xs font-sans font-bold ${isSelected ? 'text-white' : 'text-slate-900'}`}>{sc.label}</span>
-                                  <Icon icon={sc.icon} className={`w-4 h-4 shrink-0 ${isSelected ? 'text-[#93B4ED]' : 'text-slate-400'}`} />
+                                  <Icon icon={sc.icon} className={`w-4 h-4 shrink-0 ${isSelected ? 'text-white' : 'text-slate-400'}`} />
                                 </div>
-                                <span className={`text-[10px] truncate ${isSelected ? 'text-slate-300' : 'text-slate-500'}`}>{sc.desc}</span>
+                                <span className={`text-[10px] truncate ${isSelected ? 'text-blue-100' : 'text-slate-500'}`}>{sc.desc}</span>
                               </button>
                             );
                           })}
