@@ -16,6 +16,7 @@ import { TECH_ICONS } from '../lib/constants';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { Icon } from '@iconify/react';
 import { CategoryIcon } from './insights/CategoryIcon';
+import { IndonesiaMapGraphic } from './IndonesiaMapGraphic';
 
 const SERVICE_IMAGES = [
   '/service_web_app.webp',
@@ -3365,9 +3366,9 @@ export default function AgencyLanding({
           <div className="rounded-3xl bg-[#F8FAFC] border border-slate-200/90 shadow-xl shadow-slate-900/5 p-6 sm:p-10 md:p-12 relative overflow-hidden">
             {/* 2-Column Luxury Layout */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 text-left items-start">
-              {/* Left Column: Direct Communication Channels & Value Commitments (4.5 cols) */}
-              <div className="lg:col-span-5 space-y-6">
-                <div className="space-y-2 mt-4 lg:mt-18">
+              {/* Left Column: Direct Communication Channels & Location Map */}
+              <div className="lg:col-span-5 space-y-5">
+                <div className="space-y-2 mt-1">
                   <h3 className="text-lg sm:text-xl font-sans font-bold text-slate-900 leading-snug">
                     {language === 'en' ? 'Need a quick answer or consultation?' : 'Perlu konsultasi atau respons lebih cepat?'}
                   </h3>
@@ -3437,8 +3438,8 @@ export default function AgencyLanding({
                   </div>
                 </div>
 
-                {/* Freelance Platform Direct Badges */}
-
+                {/* Operational Location Map (Balikpapan, East Kalimantan) */}
+                <IndonesiaMapGraphic language={language} />
               </div>
 
               {/* Right Column: Premium Form (7.5 cols) */}
