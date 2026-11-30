@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getProjects, getProjectBySlug, isProfessionalProject, sanitizeProjectForNda, shouldHideKeyOutcomes } from "../../../lib/api/glio-projects";
+import { getProjects, getProjectBySlug, isProfessionalProject, sanitizeProjectForNda } from "../../../lib/api/glio-projects";
 import { getGlobalNdaBlur, getGlobalNdaProjectSlugs } from "../../../lib/server-template";
 import ProjectDetailClient from "../../../components/ProjectDetailClient";
 
@@ -29,11 +29,10 @@ export default async function ProjectDetailPage({
   // Perform true server-side redaction (strips proprietary text & real screenshot URLs before SSR)
   const safeProject = sanitizeProjectForNda(project, isNdaActive);
 
-  if (shouldHideKeyOutcomes(slug)) {
-    safeProject.keyOutcomes = null;
-    safeProject.keyOutcomesId = null;
-    safeProject.keyOutcomesEn = null;
-  }
+  // Key outcomes are displayed only on the front project cards, not on the detail page
+  safeProject.keyOutcomes = null;
+  safeProject.keyOutcomesId = null;
+  safeProject.keyOutcomesEn = null;
 
   const relatedProjects = allProjects.filter((p) => p.slug !== slug).slice(0, 3);
 
