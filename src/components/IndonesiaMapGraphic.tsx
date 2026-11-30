@@ -5,7 +5,6 @@ import { geoMercator, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import worldAtlas from "world-atlas/countries-50m.json";
 import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/react";
-import { ZoomIn, ZoomOut } from "lucide-react";
 
 interface IndonesiaMapGraphicProps {
   language?: "id" | "en";
@@ -29,11 +28,10 @@ export function IndonesiaMapGraphic({
   const shouldReduceMotion = useReducedMotion();
 
   const [isZoomed, setIsZoomed] = useState(false);
-  const [isAutoPlay, setIsAutoPlay] = useState(true);
 
-  // Repeat smooth transition between Indonesia overview <-> Kalimantan (Balikpapan Utara)
+  // Repeat smooth transition between Indonesia overview <-> Kalimantan (Balikpapan)
   useEffect(() => {
-    if (!isInView || !isAutoPlay || shouldReduceMotion) return;
+    if (!isInView || shouldReduceMotion) return;
 
     const delay = isZoomed ? 3600 : 2400;
     const timer = setTimeout(() => {
@@ -41,7 +39,7 @@ export function IndonesiaMapGraphic({
     }, delay);
 
     return () => clearTimeout(timer);
-  }, [isInView, isAutoPlay, isZoomed, shouldReduceMotion]);
+  }, [isInView, isZoomed, shouldReduceMotion]);
 
   const { indonesiaPath, balikpapanPoint, kalimantanPoint } = useMemo(() => {
     const topology = worldAtlas as any;
@@ -92,65 +90,24 @@ export function IndonesiaMapGraphic({
   const markerLabel = isZoomed ? "Balikpapan" : "Kalimantan Timur";
   const labelWidth = isZoomed ? 94 : 128;
 
-  const handleManualToggle = () => {
-    setIsAutoPlay(false);
-    setIsZoomed((prev) => !prev);
-  };
-
   return (
     <div
       ref={containerRef}
-      className={`rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 space-y-3 ${className}`}
+      className={`rounded-2xl bg-white border border-slate-200 p-4 space-y-3 overflow-hidden ${className}`}
     >
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="w-2 h-2 rounded-full bg-[#2C5098] shrink-0" aria-hidden="true" />
-          <span className="text-xs font-sans font-bold text-slate-900 truncate">
-            {isZoomed ? "Balikpapan Utara, Kalimantan Timur" : "Balikpapan, Kalimantan Timur"}
-          </span>
-        </div>
-
-        <button
-          type="button"
-          onClick={handleManualToggle}
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10.5px] font-sans font-semibold bg-slate-100 hover:bg-slate-200/80 text-[#2C5098] transition-colors shrink-0 cursor-pointer"
-          aria-pressed={isZoomed}
-        >
-          {isZoomed ? (
-            <>
-              <ZoomOut className="w-3 h-3" aria-hidden="true" />
-              <span>Indonesia</span>
-            </>
-          ) : (
-            <>
-              <ZoomIn className="w-3 h-3" aria-hidden="true" />
-              <span>Kalimantan</span>
-            </>
-          )}
-        </button>
+      <div className="text-[10px] font-mono text-slate-400 font-bold uppercase tracking-wider text-left">
+        {language === "en" ? "Operational Base" : "Basis Operasional"}
       </div>
 
-      <div
-        onClick={handleManualToggle}
-        className="w-full rounded-xl overflow-hidden cursor-pointer relative bg-slate-50/70"
-        title={
-          isZoomed
-            ? language === "en"
-              ? "Click to view full Indonesia map"
-              : "Klik untuk melihat peta Indonesia"
-            : language === "en"
-              ? "Click to focus on Kalimantan & Balikpapan Utara"
-              : "Klik untuk fokus ke Kalimantan & Balikpapan Utara"
-        }
-      >
+      <div className="w-full rounded-xl overflow-hidden bg-slate-50/60">
         <svg
           viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
           className="w-full h-auto"
           role="img"
           aria-label={
             language === "en"
-              ? "Map of Indonesia zooming into Kalimantan and Balikpapan Utara"
-              : "Peta Indonesia dengan animasi zoom ke Pulau Kalimantan dan Balikpapan Utara"
+              ? "Map of Indonesia zooming into Kalimantan and Balikpapan"
+              : "Peta Indonesia dengan animasi zoom ke Pulau Kalimantan dan Balikpapan"
           }
         >
           <defs>
@@ -197,7 +154,7 @@ export function IndonesiaMapGraphic({
               />
             )}
 
-            {/* Balikpapan / Balikpapan Utara Pin (counter-scaled so pin & label stay sharp) */}
+            {/* Location Pin (counter-scaled so pin & label stay sharp) */}
             <g transform={`translate(${bx}, ${by})`}>
               <motion.g
                 initial={false}
@@ -261,21 +218,6 @@ export function IndonesiaMapGraphic({
             </g>
           </motion.g>
         </svg>
-      </div>
-
-      <div className="flex items-center justify-between gap-2 text-[11px] font-sans text-slate-500 pt-1 border-t border-slate-100">
-        <span>
-          {isZoomed
-            ? language === "en"
-              ? "Kalimantan · Balikpapan Utara (WITA)"
-              : "Pulau Kalimantan · Balikpapan Utara (WITA)"
-            : language === "en"
-              ? "Serving clients across Indonesia remotely & on-site."
-              : "Melayani klien di seluruh Indonesia secara remote & on-site."}
-        </span>
-        <span className="font-mono text-[10.5px] font-semibold text-[#2C5098] shrink-0">
-          {isZoomed ? "1.18° S, 116.86° E" : "UTC+8"}
-        </span>
       </div>
     </div>
   );
