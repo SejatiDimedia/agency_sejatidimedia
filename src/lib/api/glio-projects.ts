@@ -60,18 +60,18 @@ export function isProfessionalProject(
 ): boolean {
   if (!project) return false;
 
-  // 1. Explicit boolean flag on project object (e.g. from database)
-  if (project.isProfessional === true || project.isNda === true) {
-    return true;
-  }
-
-  // 2. If ndaProjectSlugs is provided by Admin / Server API, it is the DEFINITIVE SOURCE OF TRUTH!
+  // 1. If ndaProjectSlugs is provided by Admin / Server API, it is the DEFINITIVE SOURCE OF TRUTH!
   if (Array.isArray(ndaProjectSlugs)) {
     if (project.slug && ndaProjectSlugs.includes(project.slug)) {
       return true;
     }
     // If not in the admin's active NDA list, it is NOT an NDA project!
     return false;
+  }
+
+  // 2. Explicit boolean flag on project object (fallback when ndaProjectSlugs is not loaded)
+  if (project.isProfessional === true || project.isNda === true) {
+    return true;
   }
 
   // 3. Fallback when ndaProjectSlugs has not been loaded yet:

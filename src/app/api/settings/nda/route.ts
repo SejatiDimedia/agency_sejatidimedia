@@ -6,6 +6,7 @@ import {
   setGlobalNdaProjectSlugs,
   getGlobalFeaturedProjectSlugs,
   setGlobalFeaturedProjectSlugs,
+  triggerPortfolioRebuild,
 } from '@/lib/server-template';
 import { getProjects } from '@/lib/api/glio-projects';
 import { revalidatePath } from 'next/cache';
@@ -68,11 +69,55 @@ export async function POST(req: NextRequest) {
     const currentSlugs = await getGlobalNdaProjectSlugs();
     const currentFeatured = await getGlobalFeaturedProjectSlugs();
 
+    // Trigger GitHub Actions repository_dispatch rebuild on external portfolio repo
+    const githubDispatchTriggered = await triggerPortfolioRebuild();
+
+    // Notify external portfolio apps (e.g. Next.js on-demand revalidate webhook)
+    const webhookUrlsRaw = process.env.EXTERNAL_PORTFOLIO_WEBHOOK_URL || '';
+    const webhookUrls = webhookUrlsRaw
+      .split(',')
+      .map((u) => u.trim())
+      .filter(Boolean);
+
+    let webhookTriggered = false;
+    if (webhookUrls.length > 0) {
+      const secret = process.env.EXTERNAL_PORTFOLIO_WEBHOOK_SECRET || '';
+      const payload = JSON.stringify({
+        event: 'portfolio.nda_updated',
+        ndaBlurEnabled: currentNdaBlur,
+        ndaProjectSlugs: currentSlugs,
+        featuredProjectSlugs: currentFeatured,
+        updatedAt: new Date().toISOString(),
+      });
+
+      const results = await Promise.allSettled(
+        webhookUrls.map((url) =>
+          fetch(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              ...(secret
+                ? {
+                    Authorization: `Bearer ${secret}`,
+                    'x-webhook-secret': secret,
+                  }
+                : {}),
+            },
+            body: payload,
+            signal: AbortSignal.timeout(5000),
+          })
+        )
+      );
+      webhookTriggered = results.some((r) => r.status === 'fulfilled' && r.value.ok);
+    }
+
     const res = NextResponse.json({
       success: true,
       ndaBlurEnabled: currentNdaBlur,
       ndaProjectSlugs: currentSlugs,
       featuredProjectSlugs: currentFeatured,
+      webhookTriggered,
+      githubDispatchTriggered,
     });
     return res;
   } catch (error: any) {

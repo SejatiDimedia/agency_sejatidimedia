@@ -73,7 +73,7 @@ export async function GET(
     Object.entries(CORS_HEADERS).forEach(([key, value]) => {
       response.headers.set(key, value);
     });
-    response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+    response.headers.set('Cache-Control', 'no-store, max-age=0, must-revalidate');
 
     return response;
   } catch (error: any) {

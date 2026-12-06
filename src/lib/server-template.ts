@@ -442,3 +442,38 @@ export async function setGlobalAuthorProfile(profile: Partial<GlobalAuthorProfil
   return updated;
 }
 
+/**
+ * Triggers a GitHub Actions `repository_dispatch` (`content-updated`) on the external
+ * portfolio repository so static/SSG portfolio sites rebuild with fresh NDA/public status.
+ */
+export async function triggerPortfolioRebuild(): Promise<boolean> {
+  const token = process.env.GITHUB_DISPATCH_TOKEN;
+  const repo = process.env.GITHUB_DISPATCH_REPO; // e.g. "timurradhadian/timurradhadian.github.io"
+  if (!token || !repo) return false;
+
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repo}/dispatches`, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${token}`,
+        'X-GitHub-Api-Version': '2022-11-28',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        event_type: 'content-updated',
+      }),
+      signal: AbortSignal.timeout(5000),
+    });
+
+    if (!res.ok) {
+      console.error('[GitHub Dispatch] Gagal:', res.status, await res.text());
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.error('[GitHub Dispatch] Error:', err);
+    return false;
+  }
+}
+
