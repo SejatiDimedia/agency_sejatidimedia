@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { Icon } from "@iconify/react";
 import { ArrowLeft, ArrowRight, ExternalLink, Globe, Layers } from "lucide-react";
 import { useLanguage } from "../../lib/i18n/LanguageContext";
 
@@ -27,6 +28,21 @@ export default function StatisWebView({
     const unique = Array.from(new Set(items.map((item) => item.category).filter(Boolean)));
     return ["ALL", ...unique];
   }, [items]);
+
+  const getCategoryIcon = (categoryName: string) => {
+    const lower = categoryName.toLowerCase().trim();
+    if (lower === "all" || lower === "semua") return "ph:squares-four-bold";
+    if (lower.includes("ai")) return "ph:sparkle-bold";
+    if (lower.includes("landing")) return "ph:rocket-launch-duotone";
+    if (lower.includes("portfolio") || lower.includes("katalog") || lower.includes("showcase")) {
+      return "ph:layout-duotone";
+    }
+    if (lower.includes("mobile") || lower.includes("app")) return "ph:device-mobile-bold";
+    if (lower.includes("web") || lower.includes("company") || lower.includes("profile")) {
+      return "ph:globe-bold";
+    }
+    return "ph:stack-bold";
+  };
 
   const filteredItems = useMemo(() => {
     if (activeCategory === "ALL") return items;
@@ -142,13 +158,16 @@ export default function StatisWebView({
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveCategory(cat)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-sans font-semibold transition-colors cursor-pointer ${
-                        isActive
-                          ? "bg-[#2C5098] text-white shadow-2xs"
-                          : "bg-white dark:bg-theme-elevated text-slate-600 dark:text-theme-fore-muted hover:text-slate-900 dark:hover:text-theme-fore border border-slate-200/80 dark:border-theme-border"
-                      }`}
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-sans font-bold transition-all duration-200 cursor-pointer ${isActive
+                        ? "bg-gradient-to-br from-[#2C5098] to-[#23385B] text-white shadow-md shadow-[#2C5098]/25 border border-transparent"
+                        : "bg-white dark:bg-theme-surface text-slate-600 dark:text-theme-fore-muted hover:bg-slate-50 dark:hover:bg-theme-elevated hover:text-slate-900 dark:hover:text-theme-fore border border-slate-200 dark:border-theme-border shadow-2xs"
+                        }`}
                     >
-                      {cat === "ALL" ? allLabel : cat}
+                      <Icon
+                        icon={getCategoryIcon(cat)}
+                        className={`w-3.5 h-3.5 ${isActive ? "text-white" : "text-[#2C5098] dark:text-theme-accent"}`}
+                      />
+                      <span>{cat === "ALL" ? allLabel : cat}</span>
                     </button>
                   );
                 })}
@@ -197,8 +216,11 @@ export default function StatisWebView({
                   {/* Card Details */}
                   <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
                     <div className="space-y-1.5">
-                      <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-[#2C5098] dark:text-theme-accent bg-[#2C5098]/8 dark:bg-theme-accent/10 border border-[#2C5098]/15 dark:border-theme-accent/20 px-2.5 py-0.5 rounded-full">
-                        {item.category}
+                      <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider text-white bg-gradient-to-br from-[#2C5098] to-[#23385B] dark:bg-theme-accent/10 border border-[#2C5098]/15 dark:border-theme-accent/20 px-2.5 py-0.5 rounded-full">
+                        <Icon
+                          icon={getCategoryIcon(item.category)}
+                          className={`w-3.5 h-3.5`}
+                        />{item.category}
                       </span>
                       <h2 className="text-base font-sans font-bold text-slate-900 dark:text-theme-fore group-hover:text-[#2C5098] dark:group-hover:text-theme-accent transition-colors line-clamp-1">
                         {item.name}
